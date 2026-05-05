@@ -358,6 +358,14 @@ export async function customFetch<T = unknown>(
     }
   }
 
+  // Fallback: Read token directly from localStorage if _authTokenGetter didn't provide one
+  if (!headers.has("authorization") && typeof window !== "undefined" && window.localStorage) {
+    const localToken = window.localStorage.getItem("samore_admin_token");
+    if (localToken) {
+      headers.set("authorization", `Bearer ${localToken}`);
+    }
+  }
+
   const requestInfo = { method, url: resolveUrl(input) };
 
   const response = await fetch(input, { ...init, method, headers });
