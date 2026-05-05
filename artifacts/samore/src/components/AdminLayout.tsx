@@ -18,7 +18,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
   const logoutMutation = useLogout();
 
-  // Protect routes
   React.useEffect(() => {
     if (!isLoading && (isError || !user)) {
       setLocation("/admin/login");
@@ -26,7 +25,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   }, [isLoading, isError, user, setLocation]);
 
   if (isLoading || !user) {
-    return <div className="min-h-screen bg-background flex items-center justify-center">Loading...</div>;
+    return <div className="min-h-screen bg-background flex items-center justify-center text-muted-foreground">Carregando...</div>;
   }
 
   const handleLogout = () => {
@@ -39,16 +38,16 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   };
 
   const navLinks = [
-    { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/admin/products", label: "Products", icon: Package },
-    { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
-    { href: "/admin/customers", label: "Customers", icon: Users },
+    { href: "/admin", label: "Painel", icon: LayoutDashboard },
+    { href: "/admin/products", label: "Produtos", icon: Package },
+    { href: "/admin/orders", label: "Pedidos", icon: ShoppingCart },
+    { href: "/admin/customers", label: "Clientes", icon: Users },
   ];
 
   return (
     <div className="min-h-screen flex bg-background text-foreground font-sans">
       {/* Sidebar */}
-      <aside className="w-64 border-r border-border bg-card flex flex-col hidden md:flex shrink-0">
+      <aside className="w-64 border-r border-border bg-card flex-col hidden md:flex shrink-0">
         <div className="h-16 flex items-center px-6 border-b border-border">
           <Link href="/admin" className="text-xl font-bold tracking-tighter text-primary uppercase">
             SAMORE Admin
@@ -82,20 +81,20 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
               <p className="font-medium text-foreground">{user.username}</p>
               <p className="text-xs text-muted-foreground truncate">{user.email}</p>
             </div>
-            <Button variant="ghost" size="icon" onClick={handleLogout} title="Logout">
+            <Button variant="ghost" size="icon" onClick={handleLogout} title="Sair">
               <LogOut className="h-4 w-4" />
             </Button>
           </div>
         </div>
       </aside>
 
-      {/* Main content */}
+      {/* Conteúdo principal */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <header className="h-16 flex items-center justify-between px-6 border-b border-border bg-card md:hidden">
           <Link href="/admin" className="text-xl font-bold tracking-tighter text-primary uppercase">
             SAMORE
           </Link>
-          <Button variant="ghost" size="icon" onClick={handleLogout}>
+          <Button variant="ghost" size="icon" onClick={handleLogout} title="Sair">
             <LogOut className="h-4 w-4" />
           </Button>
         </header>

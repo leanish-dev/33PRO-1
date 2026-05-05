@@ -3,7 +3,7 @@ import Layout from "../components/Layout";
 import { useListProducts, useListCategories } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Search, Filter, Settings, SlidersHorizontal } from "lucide-react";
+import { Search, Settings, SlidersHorizontal } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -31,7 +31,7 @@ export default function Catalog() {
   const SidebarContent = () => (
     <div className="space-y-8">
       <div>
-        <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-4">Categories</h3>
+        <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-4">Categorias</h3>
         <div className="space-y-2">
           <button
             onClick={() => setCategoryId(undefined)}
@@ -41,7 +41,7 @@ export default function Catalog() {
                 : "text-foreground hover:bg-muted"
             }`}
           >
-            All Products
+            Todos os Produtos
           </button>
           {categories.map((category) => (
             <button
@@ -65,9 +65,9 @@ export default function Catalog() {
     <Layout>
       <div className="bg-card border-b border-border py-12">
         <div className="container mx-auto px-4">
-          <h1 className="text-4xl font-bold uppercase tracking-tighter mb-4">Product Catalog</h1>
+          <h1 className="text-4xl font-bold uppercase tracking-tighter mb-4">Catálogo de Produtos</h1>
           <p className="text-muted-foreground max-w-2xl">
-            Explore our comprehensive range of high-performance industrial solutions.
+            Explore nossa linha completa de soluções industriais de alta performance.
           </p>
         </div>
       </div>
@@ -85,7 +85,7 @@ export default function Catalog() {
               <div className="relative w-full sm:max-w-md">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input 
-                  placeholder="Search by name, SKU..." 
+                  placeholder="Buscar por nome, SKU..." 
                   className="pl-10 bg-background border-border"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -98,12 +98,12 @@ export default function Catalog() {
                   <SheetTrigger asChild>
                     <Button variant="outline" className="w-full sm:w-auto gap-2">
                       <SlidersHorizontal className="h-4 w-4" />
-                      Filters
+                      Filtros
                     </Button>
                   </SheetTrigger>
                   <SheetContent side="left" className="w-[300px] sm:w-[400px]">
                     <SheetHeader>
-                      <SheetTitle className="uppercase font-bold tracking-widest text-left mb-6">Filters</SheetTitle>
+                      <SheetTitle className="uppercase font-bold tracking-widest text-left mb-6">Filtros</SheetTitle>
                     </SheetHeader>
                     <SidebarContent />
                   </SheetContent>
@@ -124,14 +124,14 @@ export default function Catalog() {
             ) : products.length === 0 ? (
               <div className="text-center py-20 border border-dashed border-border rounded-lg bg-card">
                 <Settings className="h-12 w-12 mx-auto text-muted-foreground opacity-50 mb-4" />
-                <h3 className="text-lg font-bold">No products found</h3>
-                <p className="text-muted-foreground mt-1">Try adjusting your search or filters.</p>
+                <h3 className="text-lg font-bold">Nenhum produto encontrado</h3>
+                <p className="text-muted-foreground mt-1">Tente ajustar sua busca ou filtros.</p>
                 <Button 
                   variant="outline" 
                   className="mt-6 uppercase tracking-wider font-bold"
                   onClick={() => { setSearch(""); setCategoryId(undefined); }}
                 >
-                  Clear Filters
+                  Limpar Filtros
                 </Button>
               </div>
             ) : (
@@ -160,13 +160,16 @@ export default function Catalog() {
                         <div className="space-y-2">
                           <div className="flex items-center justify-between text-xs text-muted-foreground">
                             <span className="uppercase tracking-wider">{product.sku}</span>
+                            {product.category?.name && (
+                              <span className="rounded-sm bg-muted px-2 py-1">{product.category.name}</span>
+                            )}
                           </div>
                           <h3 className="font-bold uppercase tracking-tight leading-snug">
                             {product.name}
                           </h3>
                         </div>
                         <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-colors uppercase font-bold tracking-widest text-xs">
-                          View Details
+                          Ver Detalhes
                         </Button>
                       </div>
                     </motion.div>

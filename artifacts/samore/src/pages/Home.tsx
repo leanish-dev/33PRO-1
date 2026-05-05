@@ -26,30 +26,30 @@ export default function Home() {
           >
             <div className="inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-sm text-primary">
               <ShieldCheck className="mr-2 h-4 w-4" />
-              <span>Brazilian Industrial Excellence</span>
+              <span>Excelência Industrial Brasileira</span>
             </div>
             
             <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-foreground uppercase">
-              PRECISION <br className="hidden md:block" />
+              PRECISÃO <br className="hidden md:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-                ENGINEERED
+                INDUSTRIAL
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-              Consolidated authority in technical adhesives, thread lockers, and fasteners. 
-              Delivering reliability to the B2B market for decades.
+              Autoridade consolidada em adesivos técnicos, trava roscas e fixadores industriais.
+              Confiabilidade comprovada para o mercado B2B há décadas.
             </p>
             
             <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
               <Link href="/catalog">
                 <Button size="lg" className="w-full sm:w-auto font-bold uppercase tracking-wider bg-primary hover:bg-primary/90 text-primary-foreground">
-                  View Catalog
+                  Ver Catálogo
                 </Button>
               </Link>
               <Link href="/contact">
                 <Button size="lg" variant="outline" className="w-full sm:w-auto font-bold uppercase tracking-wider border-border hover:bg-muted">
-                  Request Technical Quote
+                  Solicitar Orçamento Técnico
                 </Button>
               </Link>
             </div>
@@ -70,8 +70,8 @@ export default function Home() {
               <div className="p-4 rounded-full bg-primary/10 text-primary">
                 <Factory className="h-8 w-8" />
               </div>
-              <h3 className="text-xl font-bold uppercase tracking-wide">High Yield</h3>
-              <p className="text-muted-foreground text-sm">Industrial grade formulation for maximum performance and cost efficiency in large scale operations.</p>
+              <h3 className="text-xl font-bold uppercase tracking-wide">Alto Rendimento</h3>
+              <p className="text-muted-foreground text-sm">Formulação industrial para máxima performance e eficiência de custo em operações de grande escala.</p>
             </motion.div>
             
             <motion.div 
@@ -84,8 +84,8 @@ export default function Home() {
               <div className="p-4 rounded-full bg-primary/10 text-primary">
                 <Settings className="h-8 w-8" />
               </div>
-              <h3 className="text-xl font-bold uppercase tracking-wide">Technical Precision</h3>
-              <p className="text-muted-foreground text-sm">Strict quality control ensuring consistent chemical properties and mechanical resistance.</p>
+              <h3 className="text-xl font-bold uppercase tracking-wide">Precisão Técnica</h3>
+              <p className="text-muted-foreground text-sm">Controle de qualidade rigoroso garantindo propriedades químicas e resistência mecânica consistentes.</p>
             </motion.div>
 
             <motion.div 
@@ -98,8 +98,8 @@ export default function Home() {
               <div className="p-4 rounded-full bg-primary/10 text-primary">
                 <Award className="h-8 w-8" />
               </div>
-              <h3 className="text-xl font-bold uppercase tracking-wide">Market Leader</h3>
-              <p className="text-muted-foreground text-sm">Trusted by top Brazilian industries for decades. Proven track record of reliability.</p>
+              <h3 className="text-xl font-bold uppercase tracking-wide">Líder de Mercado</h3>
+              <p className="text-muted-foreground text-sm">Confiada pelas principais indústrias brasileiras há décadas. Histórico comprovado de confiabilidade.</p>
             </motion.div>
           </div>
         </div>
@@ -110,11 +110,11 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-end mb-12">
             <div className="space-y-2">
-              <h2 className="text-3xl md:text-4xl font-bold uppercase tracking-tighter">Featured Solutions</h2>
-              <p className="text-muted-foreground">Our most requested industrial products</p>
+              <h2 className="text-3xl md:text-4xl font-bold uppercase tracking-tighter">Soluções em Destaque</h2>
+              <p className="text-muted-foreground">Nossos produtos industriais mais solicitados</p>
             </div>
             <Link href="/catalog" className="hidden md:flex items-center text-primary hover:text-primary/80 transition-colors uppercase font-bold text-sm tracking-widest">
-              View All <ArrowRight className="ml-2 h-4 w-4" />
+              Ver Todos <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </div>
 
@@ -169,7 +169,7 @@ export default function Home() {
           <div className="mt-8 md:hidden">
             <Link href="/catalog">
               <Button variant="outline" className="w-full uppercase font-bold tracking-widest">
-                View All Products
+                Ver Todos os Produtos
               </Button>
             </Link>
           </div>

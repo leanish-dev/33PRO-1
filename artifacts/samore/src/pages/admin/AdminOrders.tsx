@@ -18,8 +18,21 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
+
+const STATUS_LABELS: Record<string, string> = {
+  pending: "Pendente",
+  processing: "Em Processamento",
+  completed: "Concluído",
+  cancelled: "Cancelado",
+};
+
+const TYPE_LABELS: Record<string, string> = {
+  quote: "Orçamento",
+  order: "Pedido",
+};
 
 export default function AdminOrders() {
   const queryClient = useQueryClient();
@@ -37,10 +50,10 @@ export default function AdminOrders() {
       {
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: getListOrdersQueryKey() });
-          toast.success("Order status updated");
+          toast.success("Status do pedido atualizado");
         },
         onError: () => {
-          toast.error("Failed to update status");
+          toast.error("Falha ao atualizar status");
         }
       }
     );
@@ -61,20 +74,20 @@ export default function AdminOrders() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold uppercase tracking-tighter">Orders</h1>
-            <p className="text-muted-foreground mt-1">Manage B2B requests and orders</p>
+            <h1 className="text-3xl font-bold uppercase tracking-tighter">Pedidos</h1>
+            <p className="text-muted-foreground mt-1">Gerencie solicitações e pedidos B2B</p>
           </div>
-          <div className="w-full sm:w-48">
+          <div className="w-full sm:w-52">
             <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger>
-                <SelectValue placeholder="Filter by status" />
+                <SelectValue placeholder="Filtrar por status" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Orders</SelectItem>
-                <SelectItem value="pending">Pending</SelectItem>
-                <SelectItem value="processing">Processing</SelectItem>
-                <SelectItem value="completed">Completed</SelectItem>
-                <SelectItem value="cancelled">Cancelled</SelectItem>
+                <SelectItem value="all">Todos os Pedidos</SelectItem>
+                <SelectItem value="pending">Pendente</SelectItem>
+                <SelectItem value="processing">Em Processamento</SelectItem>
+                <SelectItem value="completed">Concluído</SelectItem>
+                <SelectItem value="cancelled">Cancelado</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -85,44 +98,44 @@ export default function AdminOrders() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Order Number</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Customer</TableHead>
-                  <TableHead>Type</TableHead>
+                  <TableHead>Nº do Pedido</TableHead>
+                  <TableHead>Data</TableHead>
+                  <TableHead>Cliente</TableHead>
+                  <TableHead>Tipo</TableHead>
                   <TableHead>Total</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Action</TableHead>
+                  <TableHead className="text-right">Alterar Status</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {isLoading ? (
                   <TableRow>
-                    <TableCell colSpan={7} className="h-24 text-center">Loading...</TableCell>
+                    <TableCell colSpan={7} className="h-24 text-center">Carregando...</TableCell>
                   </TableRow>
                 ) : ordersData?.orders.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={7} className="h-24 text-center text-muted-foreground">No orders found</TableCell>
+                    <TableCell colSpan={7} className="h-24 text-center text-muted-foreground">Nenhum pedido encontrado</TableCell>
                   </TableRow>
                 ) : (
                   ordersData?.orders.map((order) => (
                     <TableRow key={order.id}>
                       <TableCell className="font-bold">{order.orderNumber}</TableCell>
-                      <TableCell>{format(new Date(order.createdAt), 'MMM dd, yyyy')}</TableCell>
+                      <TableCell>{format(new Date(order.createdAt), "dd/MM/yyyy", { locale: ptBR })}</TableCell>
                       <TableCell>
                         <div className="font-medium">{order.customerName}</div>
-                        <div className="text-xs text-muted-foreground">{order.company || "Individual"}</div>
+                        <div className="text-xs text-muted-foreground">{order.company || "Pessoa Física"}</div>
                       </TableCell>
                       <TableCell>
                         <Badge variant="outline" className="uppercase text-[10px]">
-                          {order.type}
+                          {TYPE_LABELS[order.type] || order.type}
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(order.totalAmount / 100)}
+                        {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(order.totalAmount)}
                       </TableCell>
                       <TableCell>
                         <span className={`px-2 py-1 rounded-full text-xs font-bold border ${getStatusColor(order.status)}`}>
-                          {order.status.toUpperCase()}
+                          {STATUS_LABELS[order.status] || order.status.toUpperCase()}
                         </span>
                       </TableCell>
                       <TableCell className="text-right">
@@ -130,14 +143,14 @@ export default function AdminOrders() {
                           defaultValue={order.status} 
                           onValueChange={(val) => handleStatusChange(order.id, val)}
                         >
-                          <SelectTrigger className="w-[130px] h-8 text-xs ml-auto">
+                          <SelectTrigger className="w-[160px] h-8 text-xs ml-auto">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="pending">Pending</SelectItem>
-                            <SelectItem value="processing">Processing</SelectItem>
-                            <SelectItem value="completed">Completed</SelectItem>
-                            <SelectItem value="cancelled">Cancelled</SelectItem>
+                            <SelectItem value="pending">Pendente</SelectItem>
+                            <SelectItem value="processing">Em Processamento</SelectItem>
+                            <SelectItem value="completed">Concluído</SelectItem>
+                            <SelectItem value="cancelled">Cancelado</SelectItem>
                           </SelectContent>
                         </Select>
                       </TableCell>

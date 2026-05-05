@@ -42,10 +42,10 @@ export default function ProductDetail() {
     return (
       <Layout>
         <div className="container mx-auto px-4 py-32 text-center">
-          <h2 className="text-2xl font-bold uppercase">Product Not Found</h2>
-          <p className="text-muted-foreground mt-2 mb-6">The requested product does not exist.</p>
+          <h2 className="text-2xl font-bold uppercase">Produto Não Encontrado</h2>
+          <p className="text-muted-foreground mt-2 mb-6">O produto solicitado não existe ou foi removido.</p>
           <Link href="/catalog">
-            <Button>Return to Catalog</Button>
+            <Button>Voltar ao Catálogo</Button>
           </Link>
         </div>
       </Layout>
@@ -63,14 +63,14 @@ export default function ProductDetail() {
       <div className="bg-muted/30 border-b border-border">
         <div className="container mx-auto px-4 py-4">
           <Link href="/catalog" className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors uppercase tracking-widest">
-            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Catalog
+            <ArrowLeft className="mr-2 h-4 w-4" /> Voltar ao Catálogo
           </Link>
         </div>
       </div>
 
       <div className="container mx-auto px-4 py-12 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-          {/* Image Gallery */}
+          {/* Imagem */}
           <div className="space-y-4">
             <div className="aspect-square rounded-xl border border-border bg-card overflow-hidden flex items-center justify-center p-8 relative">
               {product.imageUrl ? (
@@ -85,7 +85,7 @@ export default function ProductDetail() {
             </div>
           </div>
 
-          {/* Product Info */}
+          {/* Informações do Produto */}
           <div className="flex flex-col">
             <div className="mb-8">
               <div className="flex items-center gap-3 mb-4 text-xs font-bold uppercase tracking-widest text-muted-foreground">
@@ -101,20 +101,20 @@ export default function ProductDetail() {
                 {product.name}
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                {product.shortDescription || "Technical industrial solution engineered for maximum performance."}
+                {product.shortDescription || "Solução técnica industrial desenvolvida para máxima performance em aplicações exigentes."}
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-4 py-6 border-y border-border mb-8">
               <div className="space-y-1">
-                <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Weight/Volume</span>
-                <p className="font-medium">{product.weight || "Consult"}</p>
+                <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Peso / Volume</span>
+                <p className="font-medium">{product.weight || "Consultar"}</p>
               </div>
               <div className="space-y-1">
-                <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Availability</span>
+                <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Disponibilidade</span>
                 <p className="font-medium flex items-center text-primary">
                   <CheckCircle2 className="mr-2 h-4 w-4" /> 
-                  In Stock
+                  {product.stock > 0 ? "Em Estoque" : "Sob Consulta"}
                 </p>
               </div>
             </div>
@@ -126,25 +126,25 @@ export default function ProductDetail() {
                 onClick={handleQuoteClick}
               >
                 <MessageCircle className="mr-2 h-5 w-5" />
-                Quote via WhatsApp
+                Orçamento via WhatsApp
               </Button>
               <Button size="lg" variant="outline" className="flex-1 font-bold uppercase tracking-widest">
                 <FileText className="mr-2 h-5 w-5" />
-                Technical Sheet
+                Ficha Técnica
               </Button>
             </div>
           </div>
         </div>
 
-        {/* Detailed Description */}
+        {/* Descrição Técnica */}
         <div className="mt-20 pt-12 border-t border-border">
           <div className="max-w-3xl">
-            <h2 className="text-2xl font-bold uppercase tracking-tighter mb-6">Technical Specifications</h2>
-            <div className="prose prose-invert max-w-none text-muted-foreground">
+            <h2 className="text-2xl font-bold uppercase tracking-tighter mb-6">Especificações Técnicas</h2>
+            <div className="prose prose-invert max-w-none text-muted-foreground leading-relaxed">
               {product.description ? (
-                <div dangerouslySetContent={{ __html: product.description.replace(/\n/g, '<br/>') }} />
+                <p>{product.description}</p>
               ) : (
-                <p>Detailed technical specifications for {product.name} are available upon request. Our engineering team can provide comprehensive performance data, application methods, and safety information.</p>
+                <p>Especificações técnicas detalhadas do produto {product.name} disponíveis sob solicitação. Nossa equipe de engenharia fornece dados completos de desempenho, métodos de aplicação e informações de segurança.</p>
               )}
             </div>
           </div>

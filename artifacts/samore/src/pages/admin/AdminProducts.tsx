@@ -48,14 +48,14 @@ import * as z from "zod";
 import { toast } from "sonner";
 
 const productSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  slug: z.string().min(1, "Slug is required"),
-  sku: z.string().min(1, "SKU is required"),
-  price: z.coerce.number().min(0, "Price must be positive"),
+  name: z.string().min(1, "Nome é obrigatório"),
+  slug: z.string().min(1, "Slug é obrigatório"),
+  sku: z.string().min(1, "SKU é obrigatório"),
+  price: z.coerce.number().min(0, "Preço deve ser positivo"),
   comparePrice: z.coerce.number().optional(),
-  stock: z.coerce.number().min(0, "Stock must be positive"),
+  stock: z.coerce.number().min(0, "Estoque deve ser positivo"),
   categoryId: z.coerce.number().optional(),
-  description: z.string().min(1, "Description is required"),
+  description: z.string().min(1, "Descrição é obrigatória"),
   shortDescription: z.string().optional(),
   imageUrl: z.string().optional(),
   featured: z.boolean().default(false),
@@ -96,19 +96,25 @@ export default function AdminProducts() {
       updateProduct.mutate({ id: editingId, data }, {
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: getListProductsQueryKey() });
-          toast.success("Product updated");
+          toast.success("Produto atualizado com sucesso");
           setIsCreateOpen(false);
           setEditingId(null);
           form.reset();
+        },
+        onError: () => {
+          toast.error("Erro ao atualizar produto");
         }
       });
     } else {
       createProduct.mutate({ data }, {
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: getListProductsQueryKey() });
-          toast.success("Product created");
+          toast.success("Produto cadastrado com sucesso");
           setIsCreateOpen(false);
           form.reset();
+        },
+        onError: () => {
+          toast.error("Erro ao cadastrar produto");
         }
       });
     }
@@ -137,7 +143,10 @@ export default function AdminProducts() {
     deleteProduct.mutate({ id }, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getListProductsQueryKey() });
-        toast.success("Product deleted");
+        toast.success("Produto excluído com sucesso");
+      },
+      onError: () => {
+        toast.error("Erro ao excluir produto");
       }
     });
   };
@@ -147,8 +156,8 @@ export default function AdminProducts() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold uppercase tracking-tighter">Products</h1>
-            <p className="text-muted-foreground mt-1">Manage catalog inventory</p>
+            <h1 className="text-3xl font-bold uppercase tracking-tighter">Produtos</h1>
+            <p className="text-muted-foreground mt-1">Gerencie o inventário do catálogo</p>
           </div>
           <Dialog open={isCreateOpen} onOpenChange={(open) => {
             setIsCreateOpen(open);
@@ -159,13 +168,13 @@ export default function AdminProducts() {
           }}>
             <DialogTrigger asChild>
               <Button className="uppercase font-bold tracking-widest">
-                <Plus className="mr-2 h-4 w-4" /> New Product
+                <Plus className="mr-2 h-4 w-4" /> Novo Produto
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle className="uppercase font-bold tracking-widest">
-                  {editingId ? "Edit Product" : "Create Product"}
+                  {editingId ? "Editar Produto" : "Cadastrar Produto"}
                 </DialogTitle>
               </DialogHeader>
               <Form {...form}>
@@ -176,7 +185,7 @@ export default function AdminProducts() {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Name</FormLabel>
+                          <FormLabel>Nome</FormLabel>
                           <FormControl><Input {...field} /></FormControl>
                           <FormMessage />
                         </FormItem>
@@ -212,8 +221,8 @@ export default function AdminProducts() {
                       name="price"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Price (Cents)</FormLabel>
-                          <FormControl><Input type="number" {...field} /></FormControl>
+                          <FormLabel>Preço (R$)</FormLabel>
+                          <FormControl><Input type="number" step="0.01" {...field} /></FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -223,7 +232,7 @@ export default function AdminProducts() {
                       name="stock"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Stock</FormLabel>
+                          <FormLabel>Estoque</FormLabel>
                           <FormControl><Input type="number" {...field} /></FormControl>
                           <FormMessage />
                         </FormItem>
@@ -236,14 +245,14 @@ export default function AdminProducts() {
                     name="categoryId"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Category</FormLabel>
+                        <FormLabel>Categoria</FormLabel>
                         <Select 
                           onValueChange={(val) => field.onChange(val ? Number(val) : undefined)} 
                           value={field.value?.toString() || ""}
                         >
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder="Select category" />
+                              <SelectValue placeholder="Selecionar categoria" />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
@@ -262,7 +271,7 @@ export default function AdminProducts() {
                     name="description"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Description</FormLabel>
+                        <FormLabel>Descrição</FormLabel>
                         <FormControl>
                           <Textarea className="min-h-[100px]" {...field} />
                         </FormControl>
@@ -276,8 +285,8 @@ export default function AdminProducts() {
                     name="imageUrl"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Image URL</FormLabel>
-                        <FormControl><Input {...field} /></FormControl>
+                        <FormLabel>URL da Imagem</FormLabel>
+                        <FormControl><Input placeholder="https://..." {...field} /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -293,7 +302,7 @@ export default function AdminProducts() {
                             <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                           </FormControl>
                           <div className="space-y-1 leading-none">
-                            <FormLabel>Featured Product</FormLabel>
+                            <FormLabel>Produto em Destaque</FormLabel>
                           </div>
                         </FormItem>
                       )}
@@ -307,7 +316,7 @@ export default function AdminProducts() {
                             <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                           </FormControl>
                           <div className="space-y-1 leading-none">
-                            <FormLabel>Active (Visible)</FormLabel>
+                            <FormLabel>Ativo (Visível no site)</FormLabel>
                           </div>
                         </FormItem>
                       )}
@@ -315,7 +324,7 @@ export default function AdminProducts() {
                   </div>
 
                   <Button type="submit" className="w-full" disabled={createProduct.isPending || updateProduct.isPending}>
-                    Save Product
+                    Salvar Produto
                   </Button>
                 </form>
               </Form>
@@ -328,7 +337,7 @@ export default function AdminProducts() {
             <div className="relative w-full max-w-sm">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input 
-                placeholder="Search products..." 
+                placeholder="Buscar produtos..." 
                 className="pl-10"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -340,23 +349,23 @@ export default function AdminProducts() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[80px]">Image</TableHead>
-                  <TableHead>Product</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead>Price</TableHead>
-                  <TableHead>Stock</TableHead>
+                  <TableHead className="w-[80px]">Imagem</TableHead>
+                  <TableHead>Produto</TableHead>
+                  <TableHead>Categoria</TableHead>
+                  <TableHead>Preço</TableHead>
+                  <TableHead>Estoque</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {isLoading ? (
                   <TableRow>
-                    <TableCell colSpan={7} className="h-24 text-center">Loading...</TableCell>
+                    <TableCell colSpan={7} className="h-24 text-center">Carregando...</TableCell>
                   </TableRow>
                 ) : productsData?.products.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={7} className="h-24 text-center text-muted-foreground">No products found</TableCell>
+                    <TableCell colSpan={7} className="h-24 text-center text-muted-foreground">Nenhum produto encontrado</TableCell>
                   </TableRow>
                 ) : (
                   productsData?.products.map((product) => (
@@ -374,9 +383,9 @@ export default function AdminProducts() {
                         <div className="font-bold">{product.name}</div>
                         <div className="text-xs text-muted-foreground">{product.sku}</div>
                       </TableCell>
-                      <TableCell>{product.category?.name || "Uncategorized"}</TableCell>
+                      <TableCell>{product.category?.name || "Sem categoria"}</TableCell>
                       <TableCell>
-                        {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price / 100)}
+                        {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price)}
                       </TableCell>
                       <TableCell>
                         <span className={`px-2 py-1 rounded-full text-xs font-bold ${
@@ -389,7 +398,7 @@ export default function AdminProducts() {
                         <span className={`px-2 py-1 rounded-full text-xs font-bold ${
                           product.active ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'
                         }`}>
-                          {product.active ? "Active" : "Inactive"}
+                          {product.active ? "Ativo" : "Inativo"}
                         </span>
                       </TableCell>
                       <TableCell className="text-right">
@@ -405,18 +414,18 @@ export default function AdminProducts() {
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                               <AlertDialogHeader>
-                                <AlertDialogTitle>Delete Product</AlertDialogTitle>
+                                <AlertDialogTitle>Excluir Produto</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                  Are you sure you want to delete {product.name}? This action cannot be undone.
+                                  Tem certeza que deseja excluir <strong>{product.name}</strong>? Esta ação não pode ser desfeita.
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
-                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogCancel>Cancelar</AlertDialogCancel>
                                 <AlertDialogAction 
                                   onClick={() => handleDelete(product.id)}
                                   className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                                 >
-                                  Delete
+                                  Excluir
                                 </AlertDialogAction>
                               </AlertDialogFooter>
                             </AlertDialogContent>

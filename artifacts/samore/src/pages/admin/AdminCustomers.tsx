@@ -12,6 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Search, Mail, Phone, Building } from "lucide-react";
 import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 export default function AdminCustomers() {
@@ -26,8 +27,8 @@ export default function AdminCustomers() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold uppercase tracking-tighter">Customers</h1>
-            <p className="text-muted-foreground mt-1">B2B client database</p>
+            <h1 className="text-3xl font-bold uppercase tracking-tighter">Clientes</h1>
+            <p className="text-muted-foreground mt-1">Base de clientes B2B</p>
           </div>
         </div>
 
@@ -36,7 +37,7 @@ export default function AdminCustomers() {
             <div className="relative w-full max-w-sm">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input 
-                placeholder="Search customers..." 
+                placeholder="Buscar clientes..." 
                 className="pl-10"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -48,22 +49,22 @@ export default function AdminCustomers() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Customer</TableHead>
-                  <TableHead>Contact</TableHead>
-                  <TableHead>Company</TableHead>
-                  <TableHead>Orders</TableHead>
-                  <TableHead>Total Spent</TableHead>
-                  <TableHead>Joined</TableHead>
+                  <TableHead>Cliente</TableHead>
+                  <TableHead>Contato</TableHead>
+                  <TableHead>Empresa</TableHead>
+                  <TableHead>Pedidos</TableHead>
+                  <TableHead>Total Gasto</TableHead>
+                  <TableHead>Cadastrado em</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {isLoading ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="h-24 text-center">Loading...</TableCell>
+                    <TableCell colSpan={6} className="h-24 text-center">Carregando...</TableCell>
                   </TableRow>
                 ) : customersData?.customers.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">No customers found</TableCell>
+                    <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">Nenhum cliente encontrado</TableCell>
                   </TableRow>
                 ) : (
                   customersData?.customers.map((customer) => (
@@ -99,7 +100,7 @@ export default function AdminCustomers() {
                             {customer.company}
                           </div>
                         ) : (
-                          <span className="text-muted-foreground">-</span>
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </TableCell>
                       <TableCell>
@@ -108,10 +109,10 @@ export default function AdminCustomers() {
                         </span>
                       </TableCell>
                       <TableCell className="font-medium text-primary">
-                        {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(customer.totalSpent / 100)}
+                        {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(customer.totalSpent)}
                       </TableCell>
                       <TableCell className="text-muted-foreground">
-                        {format(new Date(customer.createdAt), 'MMM dd, yyyy')}
+                        {format(new Date(customer.createdAt), "dd/MM/yyyy", { locale: ptBR })}
                       </TableCell>
                     </TableRow>
                   ))

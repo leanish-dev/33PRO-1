@@ -11,8 +11,8 @@ import { Lock, User } from "lucide-react";
 import { toast } from "sonner";
 
 const loginSchema = z.object({
-  username: z.string().min(1, "Username is required"),
-  password: z.string().min(1, "Password is required"),
+  username: z.string().min(1, "Usuário é obrigatório"),
+  password: z.string().min(1, "Senha é obrigatória"),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -33,11 +33,11 @@ export default function AdminLogin() {
     loginMutation.mutate({ data }, {
       onSuccess: (res) => {
         window.localStorage.setItem("samore_admin_token", res.token);
-        toast.success("Login successful");
+        toast.success("Login realizado com sucesso");
         setLocation("/admin");
       },
       onError: () => {
-        toast.error("Invalid credentials. Please try again.");
+        toast.error("Credenciais inválidas. Tente novamente.");
       }
     });
   };
@@ -48,7 +48,7 @@ export default function AdminLogin() {
         <div className="text-center space-y-2">
           <h1 className="text-3xl font-bold tracking-tighter text-primary uppercase">SAMORE</h1>
           <p className="text-sm font-medium tracking-widest text-muted-foreground uppercase">
-            Partner Portal Access
+            Acesso ao Painel Administrativo
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export default function AdminLogin() {
                 name="username"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="uppercase text-xs font-bold tracking-wider text-muted-foreground">Username</FormLabel>
+                    <FormLabel className="uppercase text-xs font-bold tracking-wider text-muted-foreground">Usuário</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -77,7 +77,7 @@ export default function AdminLogin() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="uppercase text-xs font-bold tracking-wider text-muted-foreground">Password</FormLabel>
+                    <FormLabel className="uppercase text-xs font-bold tracking-wider text-muted-foreground">Senha</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -94,14 +94,14 @@ export default function AdminLogin() {
                 className="w-full font-bold uppercase tracking-widest"
                 disabled={loginMutation.isPending}
               >
-                {loginMutation.isPending ? "Authenticating..." : "Login to Portal"}
+                {loginMutation.isPending ? "Autenticando..." : "Entrar no Painel"}
               </Button>
             </form>
           </Form>
         </div>
 
         <p className="text-center text-xs text-muted-foreground">
-          Authorized personnel only. All access is logged and monitored.
+          Acesso restrito a administradores autorizados. Todos os acessos são registrados.
         </p>
       </div>
     </div>

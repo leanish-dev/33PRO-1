@@ -1,7 +1,7 @@
 import React, { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { Menu, X, ShoppingCart, Search } from "lucide-react";
+import { Menu, X, Search } from "lucide-react";
 import { Button } from "./ui/button";
 import FloatingWhatsApp from "./FloatingWhatsApp";
 
@@ -14,10 +14,10 @@ export default function Layout({ children }: LayoutProps) {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/catalog", label: "Products" },
-    { href: "/institutional", label: "About Us" },
-    { href: "/contact", label: "Contact" },
+    { href: "/", label: "Início" },
+    { href: "/catalog", label: "Produtos" },
+    { href: "/institutional", label: "Sobre Nós" },
+    { href: "/contact", label: "Contato" },
   ];
 
   return (
@@ -29,7 +29,7 @@ export default function Layout({ children }: LayoutProps) {
               SAMORE
             </span>
             <span className="text-xs font-medium tracking-widest text-muted-foreground hidden sm:inline-block">
-              INDUSTRIAL EXCELLENCE
+              EXCELÊNCIA INDUSTRIAL
             </span>
           </Link>
 
@@ -53,9 +53,11 @@ export default function Layout({ children }: LayoutProps) {
             <Button variant="ghost" size="icon">
               <Search className="h-5 w-5" />
             </Button>
-            <Button variant="default" className="font-semibold tracking-wide">
-              Request Quote
-            </Button>
+            <Link href="/contact">
+              <Button variant="default" className="font-semibold tracking-wide">
+                Solicitar Orçamento
+              </Button>
+            </Link>
           </div>
 
           <Button
@@ -68,7 +70,6 @@ export default function Layout({ children }: LayoutProps) {
           </Button>
         </div>
 
-        {/* Mobile menu */}
         {isMenuOpen && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
@@ -91,9 +92,11 @@ export default function Layout({ children }: LayoutProps) {
                   {link.label}
                 </Link>
               ))}
-              <Button variant="default" className="w-full mt-2 font-semibold">
-                Request Quote
-              </Button>
+              <Link href="/contact">
+                <Button variant="default" className="w-full mt-2 font-semibold">
+                  Solicitar Orçamento
+                </Button>
+              </Link>
             </div>
           </motion.div>
         )}
@@ -109,35 +112,36 @@ export default function Layout({ children }: LayoutProps) {
                 SAMORE
               </span>
               <p className="text-sm text-muted-foreground">
-                Engineered solutions for industrial precision. Technical adhesives, thread lockers, and fasteners for the B2B market.
+                Soluções de engenharia para precisão industrial. Adesivos técnicos, trava roscas e fixadores para o mercado B2B.
               </p>
             </div>
             <div>
-              <h4 className="font-semibold mb-4 text-foreground">Navigation</h4>
+              <h4 className="font-semibold mb-4 text-foreground">Navegação</h4>
               <ul className="space-y-2">
-                <li><Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link></li>
-                <li><Link href="/catalog" className="text-sm text-muted-foreground hover:text-primary transition-colors">Catalog</Link></li>
-                <li><Link href="/institutional" className="text-sm text-muted-foreground hover:text-primary transition-colors">Institutional</Link></li>
+                <li><Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Início</Link></li>
+                <li><Link href="/catalog" className="text-sm text-muted-foreground hover:text-primary transition-colors">Catálogo</Link></li>
+                <li><Link href="/institutional" className="text-sm text-muted-foreground hover:text-primary transition-colors">Institucional</Link></li>
+                <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contato</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4 text-foreground">Contact</h4>
+              <h4 className="font-semibold mb-4 text-foreground">Contato</h4>
               <ul className="space-y-2">
                 <li className="text-sm text-muted-foreground">(11) 91060-9495</li>
                 <li className="text-sm text-muted-foreground">contato@samore.com.br</li>
-                <li className="text-sm text-muted-foreground">São Paulo, SP - Brazil</li>
+                <li className="text-sm text-muted-foreground">São Paulo, SP — Brasil</li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-4 text-foreground">Admin</h4>
               <Link href="/admin/login" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                Partner Portal Login
+                Acesso ao Painel Administrativo
               </Link>
             </div>
           </div>
           <div className="mt-12 pt-8 border-t border-border/50 text-center">
             <p className="text-xs text-muted-foreground">
-              © {new Date().getFullYear()} SAMORE Industrial Excellence. All rights reserved.
+              © {new Date().getFullYear()} SAMORE Excelência Industrial. Todos os direitos reservados.
             </p>
           </div>
         </div>
