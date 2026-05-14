@@ -25,7 +25,16 @@ const footerPolicies = [
   { label: "Política de Trocas e Devoluções", href: "/trocas" },
 ];
 
-const paymentMethods = ["Visa", "Mastercard", "Elo", "Hipercard", "Amex", "Pix", "Boleto", "Débito"];
+const paymentMethods = [
+  { name: "Visa",       img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/visa.svg" },
+  { name: "Mastercard", img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/mastercard.svg" },
+  { name: "Elo",        img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/elo.svg" },
+  { name: "Hipercard",  img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/hipercard.svg" },
+  { name: "Amex",       img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/amex.svg" },
+  { name: "Pix",        img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/pix.svg" },
+  { name: "Boleto",     img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/boleto.svg" },
+  { name: "Débito",     img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/maestro.svg" },
+];
 
 export default function Layout({ children }: LayoutProps) {
   const [location] = useLocation();
@@ -47,12 +56,12 @@ export default function Layout({ children }: LayoutProps) {
       </div>
 
       <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/95 backdrop-blur-md shadow-sm">
-        <div className="container mx-auto px-4 h-24 flex items-center justify-between gap-4">
+        <div className="container mx-auto px-4 h-28 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center shrink-0">
             <img
               src="/logo-33pro.png"
               alt="33 PRO Variedades"
-              className="h-16 md:h-20 w-auto max-w-[220px] drop-shadow-sm"
+              className="h-20 md:h-28 w-auto max-w-[260px] drop-shadow-md"
             />
           </Link>
 
@@ -233,14 +242,32 @@ export default function Layout({ children }: LayoutProps) {
 
           {/* Payment methods */}
           <div className="mt-8 pt-6 border-t border-border/30">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground text-center mb-3">
+              Formas de Pagamento
+            </p>
             <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
               {paymentMethods.map(method => (
-                <span
-                  key={method}
-                  className="px-2 py-1 border border-border/50 rounded text-[10px] font-bold text-muted-foreground bg-background/20"
+                <div
+                  key={method.name}
+                  title={method.name}
+                  className="bg-white rounded-md px-2 py-1.5 flex items-center justify-center shadow-sm"
+                  style={{ minWidth: 52, height: 34 }}
                 >
-                  {method}
-                </span>
+                  <img
+                    src={method.img}
+                    alt={method.name}
+                    className="h-5 w-auto object-contain"
+                    onError={(e) => {
+                      const t = e.currentTarget;
+                      t.style.display = "none";
+                      if (t.nextSibling) return;
+                      const span = document.createElement("span");
+                      span.className = "text-[9px] font-bold text-gray-700 leading-none text-center";
+                      span.textContent = method.name;
+                      t.parentElement?.appendChild(span);
+                    }}
+                  />
+                </div>
               ))}
             </div>
             <p className="text-xs text-muted-foreground text-center">
