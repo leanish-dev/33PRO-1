@@ -24,13 +24,8 @@ export default function Layout({ children }: LayoutProps) {
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="text-2xl font-bold tracking-tighter text-primary">
-              SAMORE
-            </span>
-            <span className="text-xs font-medium tracking-widest text-muted-foreground hidden sm:inline-block">
-              EXCELÊNCIA INDUSTRIAL
-            </span>
+          <Link href="/" className="flex items-center">
+            <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-16 w-auto max-w-[220px]" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">
@@ -108,9 +103,7 @@ export default function Layout({ children }: LayoutProps) {
         <div className="container mx-auto px-4 py-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="space-y-4">
-              <span className="text-2xl font-bold tracking-tighter text-primary">
-                SAMORE
-              </span>
+              <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-20 w-auto max-w-[240px]" />
               <p className="text-sm text-muted-foreground">
                 Soluções de engenharia para precisão industrial. Adesivos técnicos, trava roscas e fixadores para o mercado B2B.
               </p>
@@ -141,7 +134,7 @@ export default function Layout({ children }: LayoutProps) {
           </div>
           <div className="mt-12 pt-8 border-t border-border/50 text-center">
             <p className="text-xs text-muted-foreground">
-              © {new Date().getFullYear()} SAMORE Excelência Industrial. Todos os direitos reservados.
+              © {new Date().getFullYear()} 33 PRO Variedades. Todos os direitos reservados.
             </p>
           </div>
         </div>

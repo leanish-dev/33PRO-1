@@ -49,8 +49,9 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       {/* Sidebar */}
       <aside className="w-64 border-r border-border bg-card flex-col hidden md:flex shrink-0">
         <div className="h-16 flex items-center px-6 border-b border-border">
-          <Link href="/admin" className="text-xl font-bold tracking-tighter text-primary uppercase">
-            SAMORE Admin
+          <Link href="/admin" className="flex items-center gap-2">
+            <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-12 w-auto" />
+            <span className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Admin</span>
           </Link>
         </div>
         
@@ -91,8 +92,8 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       {/* Conteúdo principal */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <header className="h-16 flex items-center justify-between px-6 border-b border-border bg-card md:hidden">
-          <Link href="/admin" className="text-xl font-bold tracking-tighter text-primary uppercase">
-            SAMORE
+          <Link href="/admin" className="flex items-center">
+            <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-8 w-auto" />
           </Link>
           <Button variant="ghost" size="icon" onClick={handleLogout} title="Sair">
             <LogOut className="h-4 w-4" />

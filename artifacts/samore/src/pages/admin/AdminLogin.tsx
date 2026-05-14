@@ -45,8 +45,10 @@ export default function AdminLogin() {
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md space-y-8">
-        <div className="text-center space-y-2">
-          <h1 className="text-3xl font-bold tracking-tighter text-primary uppercase">SAMORE</h1>
+        <div className="text-center space-y-3">
+          <div className="flex justify-center">
+            <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-32 w-auto" />
+          </div>
           <p className="text-sm font-medium tracking-widest text-muted-foreground uppercase">
             Acesso ao Painel Administrativo
           </p>
