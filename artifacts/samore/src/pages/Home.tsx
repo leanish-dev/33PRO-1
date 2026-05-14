@@ -19,34 +19,79 @@ export default function Home() {
   return (
     <Layout>
       {/* Hero Banner */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-r from-[#0d1929] via-[#0f2040] to-[#0d1929] min-h-[420px] flex items-center">
-        <div className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: "radial-gradient(circle at 70% 50%, #C9A227 0%, transparent 60%)",
-          }}
+      <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#080f1a] via-[#0d1929] to-[#0a1520] min-h-[520px] flex items-center">
+        {/* Background glow effects */}
+        <div className="absolute inset-0 opacity-20"
+          style={{ backgroundImage: "radial-gradient(circle at 75% 40%, #C9A227 0%, transparent 55%)" }}
         />
-        <div className="container mx-auto px-4 py-16 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div className="absolute inset-0 opacity-10"
+          style={{ backgroundImage: "radial-gradient(circle at 20% 70%, #C9A227 0%, transparent 40%)" }}
+        />
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 opacity-[0.04]"
+          style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px)", backgroundSize: "40px 40px" }}
+        />
+
+        <div className="container mx-auto px-4 py-20 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
-              className="space-y-5"
+              className="space-y-6"
             >
+              {/* Logo highlight in hero */}
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="inline-block"
+              >
+                <img
+                  src="/logo-33pro.png"
+                  alt="33 PRO Variedades"
+                  className="h-16 md:h-20 w-auto drop-shadow-[0_0_20px_rgba(201,162,39,0.4)]"
+                />
+              </motion.div>
+
+              <div className="w-12 h-0.5 bg-primary" />
+
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold uppercase leading-tight text-white">
                 Da sujeira pesada à{" "}
                 <span className="text-primary">limpeza completa</span>
                 {", "}temos a solução ideal para suas mãos.
               </h1>
-              <Link href="/catalog">
-                <Button
-                  size="lg"
-                  className="font-bold uppercase tracking-wider bg-primary hover:bg-primary/90 text-primary-foreground mt-2"
+
+              <p className="text-muted-foreground text-base leading-relaxed max-w-md">
+                Produtos industriais de alta performance para quem leva o trabalho a sério.
+              </p>
+
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Link href="/catalog">
+                  <Button
+                    size="lg"
+                    className="font-bold uppercase tracking-wider bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20"
+                  >
+                    Confira agora <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+                <a
+                  href="https://wa.me/5511910609495?text=Olá! Gostaria de fazer um pedido."
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  Confira agora <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="font-bold uppercase tracking-wider border-white/20 text-white hover:bg-white/10"
+                  >
+                    <MessageCircle className="mr-2 h-4 w-4 text-[#25D366]" />
+                    WhatsApp
+                  </Button>
+                </a>
+              </div>
             </motion.div>
+
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -54,13 +99,19 @@ export default function Home() {
               className="hidden md:flex justify-center items-center"
             >
               <div className="relative">
-                <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full" />
-                <img
-                  src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=600&auto=format&fit=crop"
-                  alt="Produtos Industriais"
-                  className="relative z-10 h-72 w-72 object-cover rounded-2xl shadow-2xl border border-primary/20"
-                  onError={e => { (e.target as HTMLImageElement).style.display = "none"; }}
-                />
+                <div className="absolute inset-0 bg-primary/25 blur-3xl rounded-full scale-110" />
+                <div className="relative z-10 p-1 rounded-2xl bg-gradient-to-br from-primary/30 to-transparent">
+                  <img
+                    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=600&auto=format&fit=crop"
+                    alt="Produtos Industriais"
+                    className="h-80 w-80 object-cover rounded-2xl shadow-2xl"
+                    onError={e => { (e.target as HTMLImageElement).style.display = "none"; }}
+                  />
+                </div>
+                {/* Floating badge */}
+                <div className="absolute -bottom-4 -left-6 bg-primary text-primary-foreground px-4 py-2 rounded-xl shadow-lg font-bold text-sm uppercase tracking-wide">
+                  +500 Produtos
+                </div>
               </div>
             </motion.div>
           </div>

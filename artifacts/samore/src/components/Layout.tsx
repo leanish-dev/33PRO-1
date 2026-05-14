@@ -41,10 +41,19 @@ export default function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
-        <div className="container mx-auto px-4 h-20 flex items-center justify-between gap-4">
+      {/* Top announcement bar */}
+      <div className="bg-primary text-primary-foreground text-xs font-semibold text-center py-2 px-4 tracking-wide hidden sm:block">
+        Frete para todo o Brasil &nbsp;·&nbsp; Parcele em até 12x &nbsp;·&nbsp; WhatsApp: (11) 91060-9495
+      </div>
+
+      <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/95 backdrop-blur-md shadow-sm">
+        <div className="container mx-auto px-4 h-24 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center shrink-0">
-            <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-12 w-auto max-w-[200px]" />
+            <img
+              src="/logo-33pro.png"
+              alt="33 PRO Variedades"
+              className="h-16 md:h-20 w-auto max-w-[220px] drop-shadow-sm"
+            />
           </Link>
 
           <nav className="hidden md:flex items-center gap-10">
@@ -52,8 +61,10 @@ export default function Layout({ children }: LayoutProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-base font-medium transition-colors hover:text-primary whitespace-nowrap ${
-                  location === link.href ? "text-primary" : "text-muted-foreground"
+                className={`text-sm font-semibold uppercase tracking-wider transition-colors hover:text-primary whitespace-nowrap ${
+                  location === link.href
+                    ? "text-primary border-b-2 border-primary pb-0.5"
+                    : "text-muted-foreground"
                 }`}
               >
                 {link.label}
@@ -181,12 +192,13 @@ export default function Layout({ children }: LayoutProps) {
         <div className="container mx-auto px-4 py-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Brand */}
-            <div className="space-y-3">
-              <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-14 w-auto max-w-[200px]" />
+            <div className="space-y-4">
+              <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-16 md:h-20 w-auto max-w-[240px]" />
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Soluções industriais de alta performance. Adesivos técnicos, trava roscas, fixadores e pasta desengraxante para o mercado B2B.
               </p>
               <p className="text-xs text-muted-foreground">contato@samore.com.br</p>
+              <p className="text-xs text-muted-foreground">WhatsApp: (11) 91060-9495</p>
             </div>
 
             {/* Nav */}
