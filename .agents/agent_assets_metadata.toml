@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "iRgt3vYp5ffvdR74TaFrj"
+uri = "file://PLATAFORMA-GUIA-COMPLETO.md"
+type = "text"
+title = "Guia Completo da Plataforma SAMORE / 33 PRO"
