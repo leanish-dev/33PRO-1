@@ -5,6 +5,7 @@ import { Menu, X, ShoppingCart, User, Search } from "lucide-react";
 import { Button } from "./ui/button";
 import FloatingWhatsApp from "./FloatingWhatsApp";
 import { useCart } from "../context/CartContext";
+import { PaymentBadge } from "./PaymentIcons";
 
 interface LayoutProps {
   children: ReactNode;
@@ -25,16 +26,7 @@ const footerPolicies = [
   { label: "Política de Trocas e Devoluções", href: "/trocas" },
 ];
 
-const paymentMethods = [
-  { name: "Visa",       img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/visa.svg" },
-  { name: "Mastercard", img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/mastercard.svg" },
-  { name: "Elo",        img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/elo.svg" },
-  { name: "Hipercard",  img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/hipercard.svg" },
-  { name: "Amex",       img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/amex.svg" },
-  { name: "Pix",        img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/pix.svg" },
-  { name: "Boleto",     img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/boleto.svg" },
-  { name: "Débito",     img: "https://cdn.jsdelivr.net/npm/payment-icons@3.0.0/min/flat/maestro.svg" },
-];
+const paymentMethods = ["Visa", "Mastercard", "Elo", "Hipercard", "Amex", "Pix", "Boleto", "Débito"];
 
 export default function Layout({ children }: LayoutProps) {
   const [location] = useLocation();
@@ -246,28 +238,8 @@ export default function Layout({ children }: LayoutProps) {
               Formas de Pagamento
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
-              {paymentMethods.map(method => (
-                <div
-                  key={method.name}
-                  title={method.name}
-                  className="bg-white rounded-md px-2 py-1.5 flex items-center justify-center shadow-sm"
-                  style={{ minWidth: 52, height: 34 }}
-                >
-                  <img
-                    src={method.img}
-                    alt={method.name}
-                    className="h-5 w-auto object-contain"
-                    onError={(e) => {
-                      const t = e.currentTarget;
-                      t.style.display = "none";
-                      if (t.nextSibling) return;
-                      const span = document.createElement("span");
-                      span.className = "text-[9px] font-bold text-gray-700 leading-none text-center";
-                      span.textContent = method.name;
-                      t.parentElement?.appendChild(span);
-                    }}
-                  />
-                </div>
+              {paymentMethods.map(name => (
+                <PaymentBadge key={name} name={name} />
               ))}
             </div>
             <p className="text-xs text-muted-foreground text-center">

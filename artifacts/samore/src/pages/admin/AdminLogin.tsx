@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useLocation } from "wouter";
 import { useLogin } from "@workspace/api-client-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -20,6 +21,7 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 export default function AdminLogin() {
   const [, setLocation] = useLocation();
   const loginMutation = useLogin();
+  const queryClient = useQueryClient();
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -33,6 +35,10 @@ export default function AdminLogin() {
     loginMutation.mutate({ data }, {
       onSuccess: (res) => {
         window.localStorage.setItem("samore_admin_token", res.token);
+        // Limpa cache da query de autenticação para que o AdminLayout
+        // busque novamente com o novo token, sem usar resultado cacheado
+        queryClient.resetQueries({ queryKey: ["getMe"] });
+        queryClient.clear();
         toast.success("Login realizado com sucesso");
         setLocation("/admin");
       },
