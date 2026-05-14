@@ -70,11 +70,23 @@ export default function Catalog() {
 
   return (
     <Layout>
-      <div className="bg-card border-b border-border py-10">
-        <div className="container mx-auto px-4">
-          <h1 className="text-3xl font-bold uppercase tracking-tighter mb-2">Catálogo de Produtos</h1>
-          <p className="text-muted-foreground text-sm">Explore nossa linha completa de soluções industriais de alta performance.</p>
+      <div className="relative overflow-hidden bg-[#080e1a] border-b border-border/50 py-14">
+        <div className="absolute inset-0"
+          style={{ background: "radial-gradient(ellipse 60% 100% at 20% 50%, rgba(201,162,39,0.13) 0%, transparent 65%)" }}
+        />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="flex items-center gap-4 mb-4">
+            <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-10 w-auto opacity-90" />
+            <div className="h-6 w-px bg-primary/40" />
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary/80">Linha Completa</span>
+          </div>
+          <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter text-white mb-3">
+            Catálogo de Produtos
+          </h1>
+          <p className="text-white/50 text-sm max-w-lg">Explore nossa linha completa de soluções industriais de alta performance.</p>
         </div>
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
       </div>
 
       <div className="container mx-auto px-4 py-10">
