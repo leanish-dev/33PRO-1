@@ -2,6 +2,7 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster as SonnerToaster } from "sonner";
 import NotFound from "@/pages/not-found";
 
 import Home from "./pages/Home";
@@ -9,11 +10,15 @@ import Catalog from "./pages/Catalog";
 import ProductDetail from "./pages/ProductDetail";
 import Institutional from "./pages/Institutional";
 import Contact from "./pages/Contact";
+import FAQ from "./pages/FAQ";
+import Cart from "./pages/Cart";
+import CustomerLogin from "./pages/CustomerLogin";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminProducts from "./pages/admin/AdminProducts";
 import AdminOrders from "./pages/admin/AdminOrders";
 import AdminCustomers from "./pages/admin/AdminCustomers";
+import { CartProvider } from "./context/CartContext";
 
 const queryClient = new QueryClient();
 
@@ -25,7 +30,11 @@ function Router() {
       <Route path="/catalog/:id" component={ProductDetail} />
       <Route path="/institutional" component={Institutional} />
       <Route path="/contact" component={Contact} />
-      
+      <Route path="/faq" component={FAQ} />
+      <Route path="/cart" component={Cart} />
+      <Route path="/login" component={CustomerLogin} />
+      <Route path="/register" component={CustomerLogin} />
+
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/products" component={AdminProducts} />
@@ -40,12 +49,15 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
+      <CartProvider>
+        <TooltipProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+          </WouterRouter>
+          <Toaster />
+          <SonnerToaster position="bottom-right" theme="dark" richColors />
+        </TooltipProvider>
+      </CartProvider>
     </QueryClientProvider>
   );
 }

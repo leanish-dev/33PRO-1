@@ -1,15 +1,23 @@
-import React from "react";
+import React, { useState } from "react";
 import Layout from "../components/Layout";
 import { useGetProduct } from "@workspace/api-client-react";
 import { useRoute } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, MessageCircle, FileText, CheckCircle2, Box } from "lucide-react";
+import { ArrowLeft, MessageCircle, FileText, CheckCircle2, Box, ShoppingCart, Minus, Plus } from "lucide-react";
 import { Link } from "wouter";
+import { useCart } from "../context/CartContext";
+import { toast } from "sonner";
+
+function formatCurrency(value: number) {
+  return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
 
 export default function ProductDetail() {
   const [, params] = useRoute("/catalog/:id");
   const productId = Number(params?.id);
+  const [qty, setQty] = useState(1);
+  const { addItem } = useCart();
 
   const { data: product, isLoading, isError } = useGetProduct(productId, {
     query: {
@@ -52,10 +60,18 @@ export default function ProductDetail() {
     );
   }
 
+  const price = typeof product.price === "number" ? product.price : parseFloat(String(product.price) || "0");
+  const installment = price > 0 ? price / 12 : 0;
+
   const handleQuoteClick = () => {
     const phoneNumber = "5511910609495";
     const message = `Olá! Gostaria de solicitar uma cotação para o produto: ${product.name} (SKU: ${product.sku}).`;
     window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+  };
+
+  const handleAddToCart = () => {
+    addItem({ id: product.id, name: product.name, price, quantity: qty, imageUrl: product.imageUrl, sku: product.sku });
+    toast.success(`${product.name} adicionado ao carrinho!`);
   };
 
   return (
@@ -68,15 +84,15 @@ export default function ProductDetail() {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-12 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+      <div className="container mx-auto px-4 py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           {/* Imagem */}
-          <div className="space-y-4">
-            <div className="aspect-square rounded-xl border border-border bg-card overflow-hidden flex items-center justify-center p-8 relative">
+          <div>
+            <div className="aspect-square rounded-xl border border-border bg-card overflow-hidden flex items-center justify-center p-8">
               {product.imageUrl ? (
-                <img 
-                  src={product.imageUrl} 
-                  alt={product.name} 
+                <img
+                  src={product.imageUrl}
+                  alt={product.name}
                   className="w-full h-full object-contain"
                 />
               ) : (
@@ -87,7 +103,7 @@ export default function ProductDetail() {
 
           {/* Informações do Produto */}
           <div className="flex flex-col">
-            <div className="mb-8">
+            <div className="mb-6">
               <div className="flex items-center gap-3 mb-4 text-xs font-bold uppercase tracking-widest text-muted-foreground">
                 <span>SKU: {product.sku}</span>
                 {product.category?.name && (
@@ -97,49 +113,102 @@ export default function ProductDetail() {
                   </>
                 )}
               </div>
-              <h1 className="text-3xl lg:text-5xl font-bold uppercase tracking-tighter leading-tight text-foreground mb-6">
+              <h1 className="text-3xl lg:text-4xl font-bold uppercase tracking-tighter leading-tight text-foreground mb-4">
                 {product.name}
               </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed">
                 {product.shortDescription || "Solução técnica industrial desenvolvida para máxima performance em aplicações exigentes."}
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 py-6 border-y border-border mb-8">
+            {/* Preço */}
+            {price > 0 && (
+              <div className="py-5 border-y border-border mb-6">
+                <p className="text-3xl font-bold text-primary">{formatCurrency(price)}</p>
+                {installment > 0 && (
+                  <p className="text-sm text-muted-foreground mt-1">
+                    12x de {formatCurrency(installment)} sem juros no cartão
+                  </p>
+                )}
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-4 py-4 border-b border-border mb-6">
               <div className="space-y-1">
                 <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Peso / Volume</span>
-                <p className="font-medium">{product.weight || "Consultar"}</p>
+                <p className="font-medium text-sm">{product.weight || "Consultar"}</p>
               </div>
               <div className="space-y-1">
                 <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Disponibilidade</span>
-                <p className="font-medium flex items-center text-primary">
-                  <CheckCircle2 className="mr-2 h-4 w-4" /> 
+                <p className="font-medium flex items-center text-primary text-sm">
+                  <CheckCircle2 className="mr-2 h-4 w-4" />
                   {product.stock > 0 ? "Em Estoque" : "Sob Consulta"}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 mt-auto">
-              <Button 
-                size="lg" 
+            {/* Quantity selector */}
+            {price > 0 && (
+              <div className="flex items-center gap-4 mb-6">
+                <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Quantidade</span>
+                <div className="flex items-center border border-border rounded-md overflow-hidden">
+                  <button
+                    className="px-3 py-2 hover:bg-muted transition-colors"
+                    onClick={() => setQty(q => Math.max(1, q - 1))}
+                  >
+                    <Minus className="h-3 w-3" />
+                  </button>
+                  <span className="px-4 py-2 text-sm font-bold min-w-[3rem] text-center">{qty}</span>
+                  <button
+                    className="px-3 py-2 hover:bg-muted transition-colors"
+                    onClick={() => setQty(q => q + 1)}
+                  >
+                    <Plus className="h-3 w-3" />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-col sm:flex-row gap-3 mt-auto">
+              {price > 0 && (
+                <Button
+                  size="lg"
+                  className="flex-1 font-bold uppercase tracking-widest"
+                  onClick={handleAddToCart}
+                >
+                  <ShoppingCart className="mr-2 h-5 w-5" />
+                  Adicionar ao Carrinho
+                </Button>
+              )}
+              <Button
+                size="lg"
                 className="flex-1 bg-[#25D366] hover:bg-[#25D366]/90 text-white font-bold uppercase tracking-widest"
                 onClick={handleQuoteClick}
               >
                 <MessageCircle className="mr-2 h-5 w-5" />
-                Orçamento via WhatsApp
+                {price > 0 ? "Orçamento WhatsApp" : "Solicitar Orçamento"}
               </Button>
-              <Button size="lg" variant="outline" className="flex-1 font-bold uppercase tracking-widest">
-                <FileText className="mr-2 h-5 w-5" />
-                Ficha Técnica
+              <Button size="lg" variant="outline" className="font-bold uppercase tracking-widest sm:w-auto">
+                <FileText className="mr-2 h-5 w-5 sm:mr-0 sm:hidden" />
+                <span className="hidden sm:inline"><FileText className="h-5 w-5" /></span>
               </Button>
             </div>
+
+            {/* Parcele info */}
+            {price > 0 && (
+              <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
+                {["Visa", "Master", "Elo", "Pix", "Boleto"].map(m => (
+                  <span key={m} className="px-2 py-0.5 border border-border rounded font-medium">{m}</span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
         {/* Descrição Técnica */}
-        <div className="mt-20 pt-12 border-t border-border">
+        <div className="mt-16 pt-10 border-t border-border">
           <div className="max-w-3xl">
-            <h2 className="text-2xl font-bold uppercase tracking-tighter mb-6">Especificações Técnicas</h2>
+            <h2 className="text-2xl font-bold uppercase tracking-tighter mb-5">Especificações Técnicas</h2>
             <div className="prose prose-invert max-w-none text-muted-foreground leading-relaxed">
               {product.description ? (
                 <p>{product.description}</p>

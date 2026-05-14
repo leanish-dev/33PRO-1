@@ -1,42 +1,62 @@
-import React, { ReactNode } from "react";
+import React, { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { Menu, X, Search } from "lucide-react";
+import { Menu, X, ShoppingCart, User, Search } from "lucide-react";
 import { Button } from "./ui/button";
 import FloatingWhatsApp from "./FloatingWhatsApp";
+import { useCart } from "../context/CartContext";
 
 interface LayoutProps {
   children: ReactNode;
 }
 
+const navLinks = [
+  { href: "/", label: "Início" },
+  { href: "/catalog", label: "Produtos" },
+  { href: "/contact", label: "Contato" },
+  { href: "/faq", label: "Perguntas Frequentes" },
+];
+
+const footerPolicies = [
+  { label: "Contato", href: "/contact" },
+  { label: "Política de Privacidade", href: "/privacidade" },
+  { label: "Política de Envio e Entrega", href: "/entrega" },
+  { label: "Termos e Condições de Uso", href: "/termos" },
+  { label: "Política de Trocas e Devoluções", href: "/trocas" },
+];
+
+const paymentMethods = ["Visa", "Mastercard", "Elo", "Hipercard", "Amex", "Pix", "Boleto", "Débito"];
+
 export default function Layout({ children }: LayoutProps) {
   const [location] = useLocation();
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const { totalItems } = useCart();
 
-  const navLinks = [
-    { href: "/", label: "Início" },
-    { href: "/catalog", label: "Produtos" },
-    { href: "/institutional", label: "Sobre Nós" },
-    { href: "/contact", label: "Contato" },
-  ];
+  const handleNewsletter = (e: React.FormEvent) => {
+    e.preventDefault();
+    setNewsletterEmail("");
+    alert("Cadastrado com sucesso! Em breve você receberá nossas ofertas.");
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center">
-            <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-16 w-auto max-w-[220px]" />
+      {/* Header */}
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-md">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
+          {/* Logo */}
+          <Link href="/" className="flex items-center shrink-0">
+            <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-14 w-auto max-w-[200px]" />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
-                  location === link.href
-                    ? "text-primary"
-                    : "text-muted-foreground"
+                className={`text-sm font-medium transition-colors hover:text-primary whitespace-nowrap ${
+                  location === link.href ? "text-primary" : "text-muted-foreground"
                 }`}
               >
                 {link.label}
@@ -44,27 +64,45 @@ export default function Layout({ children }: LayoutProps) {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" size="icon">
+          {/* Right actions */}
+          <div className="flex items-center gap-1">
+            {/* Search — hidden on small */}
+            <Button variant="ghost" size="icon" className="hidden sm:flex">
               <Search className="h-5 w-5" />
             </Button>
-            <Link href="/contact">
-              <Button variant="default" className="font-semibold tracking-wide">
-                Solicitar Orçamento
+
+            {/* Account */}
+            <Link href="/login">
+              <Button variant="ghost" size="icon" title="Minha Conta">
+                <User className="h-5 w-5" />
               </Button>
             </Link>
-          </div>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
+            {/* Cart */}
+            <Link href="/cart">
+              <Button variant="ghost" size="icon" className="relative" title="Carrinho">
+                <ShoppingCart className="h-5 w-5" />
+                {totalItems > 0 && (
+                  <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center">
+                    {totalItems > 99 ? "99+" : totalItems}
+                  </span>
+                )}
+              </Button>
+            </Link>
+
+            {/* Mobile menu toggle */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </Button>
+          </div>
         </div>
 
+        {/* Mobile Menu */}
         {isMenuOpen && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
@@ -77,20 +115,16 @@ export default function Layout({ children }: LayoutProps) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-lg font-medium transition-colors hover:text-primary ${
-                    location === link.href
-                      ? "text-primary"
-                      : "text-muted-foreground"
+                  className={`text-base font-medium transition-colors hover:text-primary ${
+                    location === link.href ? "text-primary" : "text-muted-foreground"
                   }`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}
                 </Link>
               ))}
-              <Link href="/contact">
-                <Button variant="default" className="w-full mt-2 font-semibold">
-                  Solicitar Orçamento
-                </Button>
+              <Link href="/login" onClick={() => setIsMenuOpen(false)}>
+                <Button variant="outline" className="w-full font-semibold">Minha Conta</Button>
               </Link>
             </div>
           </motion.div>
@@ -99,42 +133,104 @@ export default function Layout({ children }: LayoutProps) {
 
       <main className="flex-1 flex flex-col">{children}</main>
 
-      <footer className="border-t border-border bg-card text-card-foreground">
-        <div className="container mx-auto px-4 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="space-y-4">
-              <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-20 w-auto max-w-[240px]" />
-              <p className="text-sm text-muted-foreground">
-                Soluções de engenharia para precisão industrial. Adesivos técnicos, trava roscas e fixadores para o mercado B2B.
-              </p>
+      {/* Footer */}
+      <footer className="border-t border-border bg-[#0d1929] text-foreground">
+        {/* Policy links */}
+        <div className="border-b border-border/30">
+          <div className="container mx-auto px-4 py-4">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+              {footerPolicies.map((p) => (
+                <Link
+                  key={p.href}
+                  href={p.href}
+                  className="text-xs text-muted-foreground hover:text-primary transition-colors"
+                >
+                  {p.label}
+                </Link>
+              ))}
             </div>
-            <div>
-              <h4 className="font-semibold mb-4 text-foreground">Navegação</h4>
+          </div>
+        </div>
+
+        {/* Newsletter */}
+        <div className="border-b border-border/30">
+          <div className="container mx-auto px-4 py-6 text-center">
+            <p className="text-sm font-medium mb-3">Newsletter — Cadastre-se e receba nossas ofertas.</p>
+            <form onSubmit={handleNewsletter} className="flex justify-center gap-2 max-w-sm mx-auto">
+              <input
+                type="email"
+                placeholder="E-mail"
+                value={newsletterEmail}
+                onChange={e => setNewsletterEmail(e.target.value)}
+                required
+                className="flex-1 px-3 py-2 text-sm bg-background border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+              <button
+                type="submit"
+                className="px-4 py-2 text-sm font-bold bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors uppercase tracking-wide"
+              >
+                Enviar
+              </button>
+            </form>
+          </div>
+        </div>
+
+        {/* Main footer content */}
+        <div className="container mx-auto px-4 py-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Brand */}
+            <div className="space-y-3">
+              <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-16 w-auto max-w-[200px]" />
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Soluções industriais de alta performance. Adesivos técnicos, trava roscas, fixadores e pasta desengraxante para o mercado B2B.
+              </p>
+              <p className="text-xs text-muted-foreground">contato@samore.com.br</p>
+            </div>
+
+            {/* Nav */}
+            <div className="space-y-3">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Navegação</h4>
               <ul className="space-y-2">
-                <li><Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Início</Link></li>
-                <li><Link href="/catalog" className="text-sm text-muted-foreground hover:text-primary transition-colors">Catálogo</Link></li>
-                <li><Link href="/institutional" className="text-sm text-muted-foreground hover:text-primary transition-colors">Institucional</Link></li>
-                <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contato</Link></li>
+                {navLinks.map(l => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/admin/login" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    Painel Admin
+                  </Link>
+                </li>
               </ul>
             </div>
-            <div>
-              <h4 className="font-semibold mb-4 text-foreground">Contato</h4>
+
+            {/* Contact */}
+            <div className="space-y-3">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Contato</h4>
               <ul className="space-y-2">
-                <li className="text-sm text-muted-foreground">(11) 91060-9495</li>
+                <li className="text-sm text-muted-foreground">WhatsApp: (11) 91060-9495</li>
                 <li className="text-sm text-muted-foreground">contato@samore.com.br</li>
                 <li className="text-sm text-muted-foreground">São Paulo, SP — Brasil</li>
               </ul>
             </div>
-            <div>
-              <h4 className="font-semibold mb-4 text-foreground">Admin</h4>
-              <Link href="/admin/login" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                Acesso ao Painel Administrativo
-              </Link>
-            </div>
           </div>
-          <div className="mt-12 pt-8 border-t border-border/50 text-center">
-            <p className="text-xs text-muted-foreground">
-              © {new Date().getFullYear()} 33 PRO Variedades. Todos os direitos reservados.
+
+          {/* Payment methods */}
+          <div className="mt-8 pt-6 border-t border-border/30">
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+              {paymentMethods.map(method => (
+                <span
+                  key={method}
+                  className="px-2 py-1 border border-border/50 rounded text-[10px] font-bold text-muted-foreground bg-background/20"
+                >
+                  {method}
+                </span>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground text-center">
+              © {new Date().getFullYear()} 33 PRO Variedades. Todos os direitos reservados. Parcele em até 12x.
             </p>
           </div>
         </div>
