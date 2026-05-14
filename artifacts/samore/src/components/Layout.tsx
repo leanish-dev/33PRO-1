@@ -48,12 +48,12 @@ export default function Layout({ children }: LayoutProps) {
       </div>
 
       <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/95 backdrop-blur-md shadow-sm">
-        <div className="container mx-auto px-4 h-28 flex items-center justify-between gap-4">
+        <div className="container mx-auto px-3 md:px-4 h-16 md:h-28 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center shrink-0">
             <img
               src="/logo-33pro.png"
               alt="33 PRO Variedades"
-              className="h-20 md:h-28 w-auto max-w-[260px] drop-shadow-md"
+              className="w-44 h-auto md:w-auto md:h-24 drop-shadow-md object-contain"
             />
           </Link>
 
