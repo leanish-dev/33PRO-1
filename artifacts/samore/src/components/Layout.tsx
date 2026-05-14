@@ -41,21 +41,18 @@ export default function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
-      {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-md">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
-          {/* Logo */}
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
+        <div className="container mx-auto px-4 h-20 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center shrink-0">
-            <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-14 w-auto max-w-[200px]" />
+            <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-12 w-auto max-w-[200px]" />
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-primary whitespace-nowrap ${
+                className={`text-base font-medium transition-colors hover:text-primary whitespace-nowrap ${
                   location === link.href ? "text-primary" : "text-muted-foreground"
                 }`}
               >
@@ -110,7 +107,7 @@ export default function Layout({ children }: LayoutProps) {
             exit={{ opacity: 0, y: -10 }}
             className="md:hidden border-b border-border bg-background"
           >
-            <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
+            <div className="container mx-auto px-4 py-5 flex flex-col gap-5">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -123,6 +120,11 @@ export default function Layout({ children }: LayoutProps) {
                   {link.label}
                 </Link>
               ))}
+              <Link href="/contact" onClick={() => setIsMenuOpen(false)}>
+                <Button variant="default" className="w-full mt-1 font-semibold py-2.5">
+                  Solicitar Orçamento
+                </Button>
+              </Link>
               <Link href="/login" onClick={() => setIsMenuOpen(false)}>
                 <Button variant="outline" className="w-full font-semibold">Minha Conta</Button>
               </Link>
@@ -180,7 +182,7 @@ export default function Layout({ children }: LayoutProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Brand */}
             <div className="space-y-3">
-              <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-16 w-auto max-w-[200px]" />
+              <img src="/logo-33pro.png" alt="33 PRO Variedades" className="h-14 w-auto max-w-[200px]" />
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Soluções industriais de alta performance. Adesivos técnicos, trava roscas, fixadores e pasta desengraxante para o mercado B2B.
               </p>
