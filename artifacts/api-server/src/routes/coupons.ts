@@ -42,7 +42,7 @@ router.post("/coupons", requireAuth, async (req, res): Promise<void> => {
 });
 
 router.get("/coupons/:id", requireAuth, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(String(req.params.id), 10);
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
   const [coupon] = await db.select().from(couponsTable).where(eq(couponsTable.id, id));
   if (!coupon) { res.status(404).json({ error: "Not found" }); return; }
@@ -56,7 +56,7 @@ router.get("/coupons/:id", requireAuth, async (req, res): Promise<void> => {
 });
 
 router.put("/coupons/:id", requireAuth, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(String(req.params.id), 10);
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
   const { code, type, value, minOrderAmount, maxUses, active, description, expiresAt } = req.body;
   const updateData: Record<string, unknown> = {};
@@ -80,7 +80,7 @@ router.put("/coupons/:id", requireAuth, async (req, res): Promise<void> => {
 });
 
 router.delete("/coupons/:id", requireAuth, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(String(req.params.id), 10);
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
   await db.delete(couponsTable).where(eq(couponsTable.id, id));
   res.sendStatus(204);

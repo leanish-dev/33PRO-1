@@ -10,6 +10,7 @@ import contactRouter from "./contact";
 import couponsRouter from "./coupons";
 import settingsRouter from "./settings";
 import reportsRouter from "./reports";
+import checkoutRouter from "./checkout";
 
 const router: IRouter = Router();
 
@@ -24,5 +25,6 @@ router.use(contactRouter);
 router.use(couponsRouter);
 router.use(settingsRouter);
 router.use(reportsRouter);
+router.use(checkoutRouter);
 
 export default router;

@@ -6,3 +6,4 @@ export * from "./orders";
 export * from "./contacts";
 export * from "./coupons";
 export * from "./settings";
+export * from "./payments";

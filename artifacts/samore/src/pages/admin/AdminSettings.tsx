@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from "react";
 import AdminLayout from "../../components/AdminLayout";
 import { useAdminSettings, useUpdateSettings } from "../../lib/adminApi";
-import { Settings, Store, Globe, Truck, CreditCard, Save, Check } from "lucide-react";
+import {
+  Settings, Store, Globe, Truck, CreditCard, Save, Check,
+  Eye, EyeOff, Smartphone, FileText, Zap, ExternalLink, Info, ShieldCheck
+} from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -17,12 +20,14 @@ const TABS: TabConfig[] = [
   { id: "store", label: "Loja", icon: Store },
   { id: "seo", label: "SEO", icon: Globe },
   { id: "shipping", label: "Frete & Pedidos", icon: Truck },
+  { id: "payments", label: "Pagamentos", icon: CreditCard },
 ];
 
-function Field({ label, name, value, onChange, type = "text", placeholder = "", hint = "", textarea = false }: {
+function Field({ label, name, value, onChange, type = "text", placeholder = "", hint = "", textarea = false, secret = false }: {
   label: string; name: string; value: string; onChange: (name: string, v: string) => void;
-  type?: string; placeholder?: string; hint?: string; textarea?: boolean;
+  type?: string; placeholder?: string; hint?: string; textarea?: boolean; secret?: boolean;
 }) {
+  const [show, setShow] = useState(false);
   return (
     <div className="space-y-1.5">
       <label className="text-[11px] font-bold uppercase tracking-widest text-white/40 block">{label}</label>
@@ -34,6 +39,23 @@ function Field({ label, name, value, onChange, type = "text", placeholder = "", 
           rows={3}
           className="w-full bg-white/5 border border-white/10 rounded-lg text-white text-sm px-3 py-2.5 placeholder:text-white/20 focus:outline-none focus:border-primary/50 resize-none"
         />
+      ) : secret ? (
+        <div className="relative">
+          <Input
+            type={show ? "text" : "password"}
+            value={value}
+            onChange={e => onChange(name, e.target.value)}
+            placeholder={placeholder}
+            className="bg-white/5 border-white/10 text-white placeholder:text-white/20 text-sm h-9 focus:border-primary/50 pr-10 font-mono"
+          />
+          <button
+            type="button"
+            onClick={() => setShow(!show)}
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition-colors"
+          >
+            {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
+        </div>
       ) : (
         <Input
           type={type}
@@ -44,6 +66,58 @@ function Field({ label, name, value, onChange, type = "text", placeholder = "", 
         />
       )}
       {hint && <p className="text-[11px] text-white/25">{hint}</p>}
+    </div>
+  );
+}
+
+function Toggle({ label, name, value, onChange, hint = "" }: {
+  label: string; name: string; value: string; onChange: (name: string, v: string) => void; hint?: string;
+}) {
+  const on = value === "true";
+  return (
+    <div className="flex items-start justify-between gap-4">
+      <div>
+        <p className="text-sm text-white font-medium">{label}</p>
+        {hint && <p className="text-[11px] text-white/30 mt-0.5">{hint}</p>}
+      </div>
+      <button
+        type="button"
+        onClick={() => onChange(name, on ? "false" : "true")}
+        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${on ? "bg-primary" : "bg-white/15"}`}
+      >
+        <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${on ? "translate-x-4.5" : "translate-x-0.5"}`} />
+      </button>
+    </div>
+  );
+}
+
+function GatewayCard({ name, description, logo, enabled, onToggle, children }: {
+  name: string; description: string; logo: React.ReactNode; enabled: boolean;
+  onToggle: () => void; children?: React.ReactNode;
+}) {
+  return (
+    <div className={`border rounded-xl transition-colors ${enabled ? "border-primary/30 bg-primary/5" : "border-white/8 bg-white/2"}`}>
+      <div className="flex items-center justify-between p-4">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 rounded-xl bg-white/8 flex items-center justify-center text-lg">{logo}</div>
+          <div>
+            <p className="text-sm font-bold text-white">{name}</p>
+            <p className="text-[11px] text-white/40">{description}</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onToggle}
+          className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${enabled ? "bg-primary" : "bg-white/15"}`}
+        >
+          <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${enabled ? "translate-x-4.5" : "translate-x-0.5"}`} />
+        </button>
+      </div>
+      {enabled && children && (
+        <div className="px-4 pb-4 border-t border-white/8 pt-4 space-y-4">
+          {children}
+        </div>
+      )}
     </div>
   );
 }
@@ -75,7 +149,7 @@ export default function AdminSettings() {
     }
   };
 
-  const v = (key: string) => local[key] ?? "";
+  const v = (key: string, fallback = "") => local[key] ?? fallback;
 
   if (isLoading) {
     return (
@@ -91,14 +165,14 @@ export default function AdminSettings() {
     <AdminLayout title="Configurações" subtitle="Gerencie as configurações da sua loja">
       <div className="max-w-3xl space-y-5">
         {/* Tabs */}
-        <div className="flex items-center gap-1 bg-[#161b27] border border-white/8 rounded-xl p-1">
+        <div className="flex items-center gap-1 bg-[#161b27] border border-white/8 rounded-xl p-1 overflow-x-auto">
           {TABS.map(tab => {
             const Icon = tab.icon;
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
                   activeTab === tab.id ? "bg-primary text-black" : "text-white/45 hover:text-white hover:bg-white/6"
                 }`}
               >
@@ -136,18 +210,8 @@ export default function AdminSettings() {
 
             <div className="pt-2 border-t border-white/8">
               <h4 className="text-xs font-bold text-white/50 uppercase tracking-wider mb-4">Modo de Manutenção</h4>
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleChange("maintenance_mode", v("maintenance_mode") === "true" ? "false" : "true")}
-                  className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${v("maintenance_mode") === "true" ? "bg-red-500" : "bg-white/15"}`}
-                >
-                  <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${v("maintenance_mode") === "true" ? "translate-x-4.5" : "translate-x-0.5"}`} />
-                </button>
-                <span className="text-sm text-white/60">
-                  {v("maintenance_mode") === "true" ? "Loja em manutenção (visitantes veem página de aviso)" : "Loja ativa e visível"}
-                </span>
-              </div>
+              <Toggle label="Loja em manutenção" name="maintenance_mode" value={v("maintenance_mode")} onChange={handleChange}
+                hint="Visitantes veem página de aviso. Admin continua funcionando." />
             </div>
           </div>
         )}
@@ -184,6 +248,134 @@ export default function AdminSettings() {
             <div className="mt-2 p-4 bg-primary/8 border border-primary/20 rounded-xl">
               <p className="text-xs font-bold text-primary mb-1">Integrações de Frete</p>
               <p className="text-xs text-white/40">Correios, Jadlog, Melhor Envio e outras transportadoras podem ser integradas. Esta funcionalidade está disponível para expansão futura via API.</p>
+            </div>
+          </div>
+        )}
+
+        {/* Tab: Pagamentos */}
+        {activeTab === "payments" && (
+          <div className="space-y-4">
+            <div className="p-4 bg-primary/5 border border-primary/20 rounded-xl flex gap-3">
+              <Info className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+              <div className="text-xs text-white/60 space-y-1">
+                <p>Configure as credenciais dos gateways de pagamento. As chaves são armazenadas de forma segura no banco de dados.</p>
+                <p>Para habilitar o Mercado Pago, você precisa de uma conta em <a href="https://www.mercadopago.com.br/developers" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">mercadopago.com.br/developers <ExternalLink className="h-2.5 w-2.5" /></a></p>
+              </div>
+            </div>
+
+            {/* PIX Manual */}
+            <div className="bg-[#161b27] border border-white/8 rounded-xl p-6 space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="h-9 w-9 rounded-xl bg-green-500/15 flex items-center justify-center">
+                  <Smartphone className="h-4.5 w-4.5 text-green-400" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-white">PIX Configuração</h3>
+                  <p className="text-[11px] text-white/40">Chave PIX para exibição manual</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Field label="Tipo de chave PIX" name="payment_pix_key_type" value={v("payment_pix_key_type", "phone")} onChange={handleChange} />
+                <Field label="Chave PIX" name="payment_pix_key" value={v("payment_pix_key")} onChange={handleChange} placeholder="(11) 91060-9495 ou CPF/CNPJ/e-mail" />
+                <Field label="Nome do beneficiário" name="payment_pix_name" value={v("payment_pix_name", "SAMORE Industrial")} onChange={handleChange} />
+                <Field label="Cidade do beneficiário" name="payment_pix_city" value={v("payment_pix_city", "São Paulo")} onChange={handleChange} />
+              </div>
+              <Toggle label="Habilitar PIX" name="payment_pix_enabled" value={v("payment_pix_enabled", "true")} onChange={handleChange} />
+            </div>
+
+            {/* Mercado Pago */}
+            <GatewayCard
+              name="Mercado Pago"
+              description="PIX automático, cartão de crédito e boleto"
+              logo="🟡"
+              enabled={v("payment_mp_enabled") === "true"}
+              onToggle={() => handleChange("payment_mp_enabled", v("payment_mp_enabled") === "true" ? "false" : "true")}
+            >
+              <div className="space-y-4">
+                <div className="p-3 bg-yellow-500/5 border border-yellow-500/20 rounded-lg text-xs text-yellow-400/80">
+                  <p className="font-bold mb-1">Como obter as credenciais:</p>
+                  <p>1. Acesse mercadopago.com.br/developers/pt/docs</p>
+                  <p>2. Vá em "Suas integrações" → "Criar aplicação"</p>
+                  <p>3. Copie o Access Token (produção)</p>
+                </div>
+                <Field label="Access Token (Produção)" name="payment_mp_access_token" value={v("payment_mp_access_token")}
+                  onChange={handleChange} placeholder="APP_USR-..." secret
+                  hint="Token de acesso para ambiente de produção. Começa com APP_USR-" />
+                <Field label="Public Key (Produção)" name="payment_mp_public_key" value={v("payment_mp_public_key")}
+                  onChange={handleChange} placeholder="APP_USR-..." secret
+                  hint="Chave pública para o frontend (Checkout Pro / Brick)." />
+                <Field label="Access Token (Sandbox/Teste)" name="payment_mp_access_token_test" value={v("payment_mp_access_token_test")}
+                  onChange={handleChange} placeholder="TEST-..." secret
+                  hint="Token de acesso para ambiente de testes." />
+                <Toggle label="Usar ambiente de testes (Sandbox)" name="payment_mp_sandbox" value={v("payment_mp_sandbox", "false")} onChange={handleChange}
+                  hint="Ative para testar pagamentos sem cobrar de verdade." />
+                <Field label="URL do Webhook MP" name="payment_mp_webhook_url" value={v("payment_mp_webhook_url")}
+                  onChange={handleChange} placeholder="https://sualoja.com/api/checkout/webhook/mercadopago"
+                  hint="Configure esta URL no painel do Mercado Pago para receber notificações de pagamento." />
+              </div>
+            </GatewayCard>
+
+            {/* Stripe */}
+            <GatewayCard
+              name="Stripe"
+              description="Cartão de crédito internacional"
+              logo="🔵"
+              enabled={v("payment_stripe_enabled") === "true"}
+              onToggle={() => handleChange("payment_stripe_enabled", v("payment_stripe_enabled") === "true" ? "false" : "true")}
+            >
+              <div className="space-y-4">
+                <Field label="Secret Key" name="payment_stripe_secret_key" value={v("payment_stripe_secret_key")}
+                  onChange={handleChange} placeholder="sk_live_..." secret
+                  hint="Chave secreta do Stripe (Dashboard → Developers → API Keys)." />
+                <Field label="Publishable Key" name="payment_stripe_public_key" value={v("payment_stripe_public_key")}
+                  onChange={handleChange} placeholder="pk_live_..."
+                  hint="Chave pública para o frontend Stripe Elements." />
+                <Field label="Webhook Secret" name="payment_stripe_webhook_secret" value={v("payment_stripe_webhook_secret")}
+                  onChange={handleChange} placeholder="whsec_..." secret
+                  hint="Segredo do webhook para validar eventos do Stripe." />
+              </div>
+            </GatewayCard>
+
+            {/* PayPal */}
+            <GatewayCard
+              name="PayPal"
+              description="Pagamentos internacionais"
+              logo="🔷"
+              enabled={v("payment_paypal_enabled") === "true"}
+              onToggle={() => handleChange("payment_paypal_enabled", v("payment_paypal_enabled") === "true" ? "false" : "true")}
+            >
+              <div className="space-y-4">
+                <Field label="Client ID" name="payment_paypal_client_id" value={v("payment_paypal_client_id")}
+                  onChange={handleChange} placeholder="AaBbCc..." hint="Client ID do PayPal Developer Dashboard." />
+                <Field label="Client Secret" name="payment_paypal_client_secret" value={v("payment_paypal_client_secret")}
+                  onChange={handleChange} placeholder="EeFfGg..." secret />
+                <Toggle label="Usar Sandbox (testes)" name="payment_paypal_sandbox" value={v("payment_paypal_sandbox", "false")} onChange={handleChange} />
+              </div>
+            </GatewayCard>
+
+            {/* Configurações gerais de checkout */}
+            <div className="bg-[#161b27] border border-white/8 rounded-xl p-6 space-y-4">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="h-9 w-9 rounded-xl bg-primary/15 flex items-center justify-center">
+                  <ShieldCheck className="h-4.5 w-4.5 text-primary" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-white">Configurações Gerais de Checkout</h3>
+                  <p className="text-[11px] text-white/40">Moeda, impostos e parcelamento</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Field label="Moeda" name="payment_currency" value={v("payment_currency", "BRL")} onChange={handleChange} placeholder="BRL" hint="Código ISO da moeda (BRL, USD, etc.)" />
+                <Field label="Máx. parcelas sem juros" name="payment_max_installments" value={v("payment_max_installments", "12")} onChange={handleChange} type="number" />
+                <Field label="Valor mínimo para parcelar (R$)" name="payment_min_installment_amount" value={v("payment_min_installment_amount", "10")} onChange={handleChange} type="number" />
+                <Field label="Taxa de juros por parcela (%)" name="payment_installment_rate" value={v("payment_installment_rate", "0")} onChange={handleChange} type="number" hint="0 = sem juros" />
+              </div>
+              <div className="pt-2 border-t border-white/8 space-y-3">
+                <Toggle label="Habilitar checkout online" name="payment_checkout_enabled" value={v("payment_checkout_enabled", "true")} onChange={handleChange}
+                  hint="Se desativado, apenas finalização via WhatsApp será disponível." />
+                <Toggle label="Exigir CPF/CNPJ no checkout" name="payment_require_cpf" value={v("payment_require_cpf", "false")} onChange={handleChange} />
+                <Toggle label="Habilitar cupons de desconto no checkout" name="payment_coupons_enabled" value={v("payment_coupons_enabled", "true")} onChange={handleChange} />
+              </div>
             </div>
           </div>
         )}

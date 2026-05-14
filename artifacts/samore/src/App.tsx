@@ -12,6 +12,7 @@ import Institutional from "./pages/Institutional";
 import Contact from "./pages/Contact";
 import FAQ from "./pages/FAQ";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 import CustomerLogin from "./pages/CustomerLogin";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -37,6 +38,7 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/faq" component={FAQ} />
       <Route path="/cart" component={Cart} />
+      <Route path="/checkout" component={Checkout} />
       <Route path="/login" component={CustomerLogin} />
       <Route path="/register" component={CustomerLogin} />
 
