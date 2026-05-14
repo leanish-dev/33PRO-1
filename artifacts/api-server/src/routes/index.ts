@@ -7,6 +7,9 @@ import ordersRouter from "./orders";
 import customersRouter from "./customers";
 import dashboardRouter from "./dashboard";
 import contactRouter from "./contact";
+import couponsRouter from "./coupons";
+import settingsRouter from "./settings";
+import reportsRouter from "./reports";
 
 const router: IRouter = Router();
 
@@ -18,5 +21,8 @@ router.use(ordersRouter);
 router.use(customersRouter);
 router.use(dashboardRouter);
 router.use(contactRouter);
+router.use(couponsRouter);
+router.use(settingsRouter);
+router.use(reportsRouter);
 
 export default router;

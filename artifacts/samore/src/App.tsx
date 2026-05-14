@@ -18,6 +18,11 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminProducts from "./pages/admin/AdminProducts";
 import AdminOrders from "./pages/admin/AdminOrders";
 import AdminCustomers from "./pages/admin/AdminCustomers";
+import AdminCategories from "./pages/admin/AdminCategories";
+import AdminCoupons from "./pages/admin/AdminCoupons";
+import AdminReports from "./pages/admin/AdminReports";
+import AdminStock from "./pages/admin/AdminStock";
+import AdminSettings from "./pages/admin/AdminSettings";
 import { CartProvider } from "./context/CartContext";
 
 const queryClient = new QueryClient();
@@ -40,6 +45,11 @@ function Router() {
       <Route path="/admin/products" component={AdminProducts} />
       <Route path="/admin/orders" component={AdminOrders} />
       <Route path="/admin/customers" component={AdminCustomers} />
+      <Route path="/admin/categories" component={AdminCategories} />
+      <Route path="/admin/coupons" component={AdminCoupons} />
+      <Route path="/admin/reports" component={AdminReports} />
+      <Route path="/admin/stock" component={AdminStock} />
+      <Route path="/admin/settings" component={AdminSettings} />
 
       <Route component={NotFound} />
     </Switch>
